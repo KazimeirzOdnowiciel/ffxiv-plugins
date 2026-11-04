@@ -29,8 +29,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 Mountbook is the one plugin kept in the full multi-project shape it was built in: `src/Mountbook`,
 `src/Mountbook.Tests`, `src/Mountbook.Previews` and `src/Mountbook.Tools` sit side by side, and its
 thirty goldens live in `src/Mountbook.Previews/goldens`. Its gate (the last line is the only one that proves the layout: it
-exits 1 on any mismatch, and `--out` is **not** optional - without it the tool prints its help and exits
-0, which reads exactly like a pass):
+exits 1 on any mismatch, and `--out` is **not** optional - without it the tool prints
+`--compare needs --out <dir> for the actuals and diffs` and exits 2, so a missing flag does not read
+like a pass):
 
 ```powershell
 dotnet build src/Mountbook/Mountbook.csproj -c Release
