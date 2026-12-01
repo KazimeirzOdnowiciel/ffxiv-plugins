@@ -328,10 +328,13 @@ public sealed partial class MountbookView
 
         Rect mark = RarityMark(text, look);
 
-        // Chosen for the fill and not for the row: the rule Gw.Badge applies to its own label, repeated
-        // because the fill is painted by hand here. Its threshold is Glasswork's (0.55 luminance, light
-        // fill takes the dark ink), so the mark reads exactly like the badges in the detail pane.
-        Color ink = look.Warning.Luminance > 0.55f ? look.InkOverLight : look.InkOverDark;
+        // Chosen for the fill and not for the row, because the fill is painted by hand here rather than by a
+        // Gw.Badge. Whichever of the Look's two inks contrasts with this fill more wins (MountInk): the
+        // threshold Glasswork applies to its own labels reads a mid-tone in unlinearised channels, and the
+        // light theme's warning sits just under it - white digits at 3.4:1 on a footnote. Both candidates are
+        // the theme's, so the mark still reads exactly like the badges in the detail pane (N9).
+        Color ink = Color.FromAbgr(
+            MountInk.BestInk(look.Warning.ToAbgr(), look.InkOverLight.ToAbgr(), look.InkOverDark.ToAbgr()));
 
         ImGui.GetWindowDrawList().AddRectFilled(
             mark.Min,

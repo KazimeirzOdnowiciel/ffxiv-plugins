@@ -38,6 +38,38 @@ public sealed class LightPreview : PreviewScene
 }
 
 /// <summary>
+/// The dense table in the light variant of the Look: the same rows as <c>table</c>, so the image differs by
+/// theme alone.
+/// </summary>
+/// <remarks>
+/// <see cref="LightPreview"/> covers the light Look for everything Glasswork draws as a component. The table's
+/// rare-share mark is not one: it is a rectangle painted into the window's draw list with
+/// <c>look.Warning</c>, and the number on top of it takes <c>look.InkOverLight</c> or
+/// <c>look.InkOverDark</c>, whichever the fill's luminance asks for. None of that goes through a widget whose
+/// contrast the light theme tests re-render, so a light Look that turned the mark into a wash - or picked the
+/// wrong ink over it - could leave every golden green while the share disappeared for half the players. The
+/// scene is the table by construction (<see cref="TablePreview.CreateTableState"/>), not a table-shaped copy.
+/// </remarks>
+public sealed class LightTablePreview : PreviewScene
+{
+    private readonly MountbookView view = new();
+
+    private readonly MountViewState state = TablePreview.CreateTableState();
+
+    /// <summary>Also the golden's file name: <c>goldens/light-table.png</c>.</summary>
+    public override string Name => "light-table";
+
+    /// <summary>The same size as <c>table</c>, so a diff between the two can only be the Look.</summary>
+    public override Vector2 WindowSize => new(1040f, 660f);
+
+    public override Look Look { get; } = MountLook.Dense(Look.EorzeaLight());
+
+    public override ReadOnlySpan<PreviewInput> Script => [];
+
+    protected override void DrawScene() => view.Draw(state);
+}
+
+/// <summary>
 /// The main window with the Look's accessibility switches on: increased contrast and reduced transparency,
 /// which is the variant a player with low vision or a washed-out screen runs.
 /// </summary>

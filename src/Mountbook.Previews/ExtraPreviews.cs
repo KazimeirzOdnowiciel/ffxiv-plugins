@@ -398,7 +398,18 @@ public sealed class TablePreview : PreviewScene
 
     private readonly MountViewState state;
 
-    public TablePreview()
+    public TablePreview() => state = CreateTableState();
+
+    /// <summary>
+    /// The table's state, shared with the light variant so the two images can only differ by Look.
+    /// </summary>
+    /// <remarks>
+    /// The rows, the selection, the prices and the missing obtain data are the scene's subject; a copy of
+    /// this initialiser in a second scene would drift the moment either changed, and a golden pair that no
+    /// longer draws the same rows cannot prove anything about a theme.
+    /// </remarks>
+    /// <returns>The state <c>table</c> draws.</returns>
+    internal static MountViewState CreateTableState()
     {
         IReadOnlyList<MountShelfItem> items = MountbookPreview.SampleMounts();
         var wanted = new HashSet<uint> { items[0].Id, items[9].Id };
@@ -412,7 +423,7 @@ public sealed class TablePreview : PreviewScene
             }
         }
 
-        state = new MountViewState
+        return new MountViewState
         {
             Items = items,
             Expansions = MountBreakdown.ByExpansion(items),

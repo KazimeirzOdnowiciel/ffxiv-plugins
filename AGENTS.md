@@ -2,7 +2,8 @@
 
 The public repo (`KazimeirzOdnowiciel/ffxiv-plugins`) and the plugin sources it ships. One folder
 per plugin: `src/<Name>/<Name>.csproj`, sibling `verify.ps1`/`tests/` where they exist.
-Workspace-level context (API level, Glasswork, user preferences) is in `D:\Deepseek\AGENTS.md`.
+Workspace-level context (API level, user preferences, the Glasswork-vs-kit UI decision) is in
+`D:\Deepseek\AGENTS.md`.
 
 ## Shipped plugins
 
@@ -144,8 +145,10 @@ artifacts only when a version actually changed. Otherwise it discards them.
 - **`AssemblyName` is frozen after first release** — it is the config folder and log tag.
 - **EnemyListCastBars is vendored.** Do not restyle or refactor it; it declares .NET 10 explicitly.
   Everything else takes its target framework from `Dalamud.NET.Sdk` (API 15).
-- **SlotYield is mid-Glasswork** (`ui/glasswork` branch, 0.8.0.0). Check the branch before changing
-  its UI; the comparators are ascending, so a descending sort must `Reverse()`.
+- **Mountbook and SlotYield are the only Glasswork plugins, and they stay that way.** Decision
+  2026-11-04: no new plugin takes a Glasswork reference; new plugins draw with the in-repo kit
+  (`UI/Kit*.cs` in `Deepseek-Kingdom/templates/new-plugin`). Porting these two is not planned unless
+  the owner asks. In SlotYield the comparators are ascending, so a descending sort must `Reverse()`.
 
 ## Do not
 
